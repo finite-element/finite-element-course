@@ -42,6 +42,25 @@ def test_vandermonde_matrix_grad_values_1D(degree):
 
 
 @pytest.mark.parametrize('degree', range(8))
+def test_vandermonde_matrix_grad_values_1D_interior(degree):
+
+    points = np.array([[0.2], [0.5], [0.8]])
+    V = vandermonde_matrix(ReferenceInterval, degree, points, grad=True)
+
+    expected = np.array(
+        [
+            [
+                power * point[0] ** (power - 1) if power else 0.0
+                for power in range(degree + 1)
+            ]
+            for point in points
+        ]
+    )[:, :, np.newaxis]
+
+    np.testing.assert_allclose(V, expected, rtol=1e-12, atol=1e-12)
+
+
+@pytest.mark.parametrize('degree', range(8))
 def test_vandermonde_matrix_grad_values_2D(degree):
 
     points = np.array([[0., 0.], [1., 0.], [0., 1.]])
@@ -59,6 +78,34 @@ def test_vandermonde_matrix_grad_values_2D(degree):
     print(V_t)
 
     assert (V == V_t).all()
+
+
+@pytest.mark.parametrize('degree', range(8))
+def test_vandermonde_matrix_grad_values_2D_interior(degree):
+
+    points = np.array([[0.2, 0.3], [0.1, 0.6], [0.4, 0.2]])
+    V = vandermonde_matrix(ReferenceTriangle, degree, points, grad=True)
+
+    expected = np.zeros_like(V)
+    monomial = 0
+    for total_degree in range(degree + 1):
+        for y_power in range(total_degree + 1):
+            x_power = total_degree - y_power
+            if x_power:
+                expected[:, monomial, 0] = (
+                    x_power
+                    * points[:, 0] ** (x_power - 1)
+                    * points[:, 1] ** y_power
+                )
+            if y_power:
+                expected[:, monomial, 1] = (
+                    y_power
+                    * points[:, 0] ** x_power
+                    * points[:, 1] ** (y_power - 1)
+                )
+            monomial += 1
+
+    np.testing.assert_allclose(V, expected, rtol=1e-12, atol=1e-12)
 
 
 if __name__ == '__main__':
