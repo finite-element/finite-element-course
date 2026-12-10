@@ -75,7 +75,7 @@ def gauss_quadrature(cell, degree):
         weights = weights / 2.0
 
         # We expect points to be an n x dim array.
-        points.shape = [points.shape[0], 1]
+        points = points.reshape([points.shape[0], 1])
 
     elif cell is ReferenceTriangle:
         # The 2D rule is obtained using the 1D rule and the Duffy Transform.

@@ -138,7 +138,7 @@ class UnitIntervalMesh(Mesh):
         :param nx: The number of cells.
         """
         points = np.array(list((x,) for x in np.linspace(0, 1, nx + 1)))
-        points.shape = (points.shape[0], 1)
+        points = points.reshape((points.shape[0], 1))
 
         cells = np.array(list((a, a + 1) for a in range(nx)))
 
