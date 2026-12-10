@@ -6,45 +6,53 @@ of the finite element method by producing a working one and two
 dimensional finite element solver library. Along the way you will have
 the opportunity to pick up valuable scientific computing skills in
 coding, software engineering and rigorous testing.
-
-This part of the module is very practical, and there are never conventional
-lectures for it, even when everything is taught on campus. Each week you should
-work through the notes and videos until you come to an exercise. Each exercise
-will invite you to implement another part of a finite element implementation, so
-that by the end of the term we will be solving finite element problems.
+ 
+Each week you should work through the notes and videos until you come to an
+exercise. Each exercise will invite you to implement another part of a finite
+element implementation, so that by the end of the term we will be solving
+finite element problems.
 
 Along the way, there will be the opportunity to get help and feedback through
-the module Ed board, weekly online labs, and through pull requests for
-feedback in weeks 4 and 7. 
+the module Ed board, weekly online labs, and through a pull request for
+feedback in the middle of the term. 
 
 Formalities and marking scheme
 ------------------------------
 
-The implementation exercise is due at 1300 on Monday 24 March 2025. Submission
+The implementation exercise is due at 1300 on Friday 19 March 2027. Submission
 is via GitHub: the last commit pushed to GitHub and dated before the deadline
-will be marked.
+will be marked. The mark awarded will be based on the code submitted as
+defended at an oral examination to be held in the first week of summer term.
+The purpose of the oral examination is to ensure that you understand the code
+you have submitted, and to give you the opportunity to explain your
+implementation choices.
 
 The marking scheme will be as follows:
 
 First/distinction (70-100)  
-  All parts of the implementation are correct and all tests pass. The
-  code style is always very clear and the implementation of every
-  exercise is transparent and elegant.
+  All parts of the implementation are correct and all tests pass. The code
+  style is always very clear and the implementation of every exercise is
+  transparent and elegant. The student is able to give a reasoned explanation
+  of the implementation that shows a deep understanding of every choice made.
 Upper second/merit (60-70)
-  The implementation is correct but let down somewhat by poor coding
-  style. Alternatively, submissions which are correct and well
-  written up to and including solving the Helmholtz problem but
-  which do not include a correct solution to boundary conditions will
-  earn an upper second.
+  The implementation is correct but let down somewhat by poor coding style.
+  Alternatively, submissions which are correct and well written up to and
+  including solving the Helmholtz problem but which do not include a correct
+  solution to boundary conditions will earn an upper second. The student is
+  able to give reasoned explanations of the implementation choices made, but
+  these may not show a deep understanding of the decisions made.
 Lower second/pass (50-60)
-  There are significant failings in the implementation resulting in
-  many test failures, and/or the coding style is
-  sufficiently poor that the code is hard to understand.
+  There are significant failings in the implementation resulting in many test
+  failures, and/or the coding style is sufficiently poor that the code is hard
+  to understand. The student is able to give some explanation of the
+  implementation choices made, but these may reveal that some aspects of the
+  exercise were not fully understood.
 Fail (0-50)
-  The implementation is substantially incomplete. Correct
-  implementations may have been provided for some of the earlier exercises but
-  the more advanced parts of the implementation exercise have not been
-  attempted or do not work.
+  The implementation is substantially incomplete. Correct implementations may
+  have been provided for some of the earlier exercises but the more advanced
+  parts of the implementation exercise have not been attempted or do not work.
+  The student's explanation of their code may reveal significant gaps in their
+  understanding of the exercise.
 
 Code execution performance is not a primary concern of this module, however the
 code must still be algorithmically correct. This means not just returning the
@@ -64,20 +72,6 @@ the same scheme as above.
 
 Obtaining the skeleton code
 ---------------------------
-
-.. only:: html
-
-    .. dropdown:: A video recording of the following material is available here.
-
-        .. container:: vimeo
-
-            .. raw:: html
-
-                <iframe src="https://player.vimeo.com/video/495157536"
-                frameborder="0" allow="autoplay; fullscreen"
-                allowfullscreen></iframe>
-
-        Imperial students can also `watch this video on Panopto <https://imperial.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=c92e73b4-b383-4412-b5f9-ac9f00b08789>`_
 
 This section assumes you've already done everything to :doc:`set up the software
 tools you need <tools>`.
